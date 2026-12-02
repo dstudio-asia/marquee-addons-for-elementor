@@ -123,12 +123,19 @@ trait Deensimc_Video_Marquee_Helper_Methods
         if ($video_link['deensimc_show_video_image_overlay'] === 'yes' && $video_link['deensimc_video_overlay_image'] !== '') {
 ?>
 
+            <?php
+            $overlay_id = $video_link['deensimc_video_overlay_image']['id'] ?? 0;
+            $overlay_alt = $overlay_id ? get_post_meta($overlay_id, '_wp_attachment_image_alt', true) : '';
+            if (empty($overlay_alt)) {
+                $overlay_alt = __('Video Placeholder', 'marquee-addons-for-elementor');
+            }
+            ?>
             <div class="deensimc-video-placeholder">
-                <img src="<?php echo esc_url($video_link['deensimc_video_overlay_image']['url']); ?>" alt="Video Placeholder" class="deensimc-placeholder-image">
+                <img src="<?php echo esc_url($video_link['deensimc_video_overlay_image']['url']); ?>" alt="<?php echo esc_attr($overlay_alt); ?>" class="deensimc-placeholder-image">
                 <?php
                 if ($video_link['deensimc_show_image_overlay_play_icon'] === 'yes') {
                 ?>
-                    <div class="deensimc-play-button">
+                    <div class="deensimc-play-button" role="button" tabindex="0" aria-label="<?php echo esc_attr__('Play video', 'marquee-addons-for-elementor'); ?>">
                         <?php Icons_Manager::render_icon($video_link['deensimc_image_overlay_icon'], ['aria-hidden' => 'true']); ?>
                     </div>
                 <?php
