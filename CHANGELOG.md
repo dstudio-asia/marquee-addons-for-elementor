@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [3.9.96](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.95...v3.9.96) (2026-12-03)
+
+
+### Bug Fixes
+
+* Improve Video Marquee alt text and ARIA attributes ([c24ec92](https://github.com/dstudio-asia/marquee-addons-for-elementor/commit/c24ec92cb927c07384086b8a3c417579c6ca9676))
+
 ## [3.9.95](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.94...v3.9.95) (2026-11-23)
 
 
