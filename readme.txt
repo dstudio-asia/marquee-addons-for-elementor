@@ -280,7 +280,7 @@ First, ensure that you've activated the plugin correctly. If the issue persists,
 
 == Changelog ==
 
-= 3.9.96 - 2026-12-02 =
+= 3.9.96 - 2026-12-03 =
 - Fix: Improved Video Marquee accessibility with better overlay image alt text.
 
 = 3.9.95 - 2026-11-23 =
