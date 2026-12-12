@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [3.9.97](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.96...v3.9.97) (2026-12-12)
+
+
+### Bug Fixes
+
+* update WP compatibility and add ABSPATH guards ([4091f49](https://github.com/dstudio-asia/marquee-addons-for-elementor/commit/4091f4961dcc17fb81dbff2bd8e572a453b471f7))
+
 ## [3.9.96](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.95...v3.9.96) (2026-12-03)
 
 
