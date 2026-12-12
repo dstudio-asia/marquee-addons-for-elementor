@@ -2,6 +2,10 @@
 
 namespace Deensimc_Marquee\Misc;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 require_once DEENSIMC__DIR__ . '/traits/Manifest_Loader.php';
 
 use Deensimc_Marquee\Manifest_Loader;
