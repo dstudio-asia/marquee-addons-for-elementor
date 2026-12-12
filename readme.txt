@@ -2,8 +2,8 @@
 Contributors: debuggersstudio
 Tags: elementor, text marquee, image marquee, marquee, elementor addons
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 3.9.96
+Tested up to: 7.2
+Stable tag: 3.9.97
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -279,6 +279,9 @@ The developers release regular updates to improve features, fix bugs, and ensure
 First, ensure that you've activated the plugin correctly. If the issue persists, try clearing your browser cache or updating your Elementor plugin. If the problem continues, you can reach out to the support team for assistance.
 
 == Changelog ==
+
+= 3.9.97 - 2026-12-12 =
+- Tweak: Updated WordPress compatibility to version 7.2
 
 = 3.9.96 - 2026-12-03 =
 - Fix: Improved Video Marquee accessibility with better overlay image alt text.
