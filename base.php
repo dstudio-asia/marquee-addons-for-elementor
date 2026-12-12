@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) exit;
 final class Base
 {
     private static $_instance = null;
-    const VERSION = '3.9.96';
+    const VERSION = '3.9.97';
 
     public function __construct()
     {
