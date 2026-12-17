@@ -1,30 +1,28 @@
 (function ($, _) {
   "use strict";
 
-  function escapeHtml(str) {
-    if (typeof str !== "string") return "";
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
+  function getTruncatedText($textWrapper) {
+    let truncatedText = $textWrapper.attr("data-truncated-text");
 
-  function buildTruncatedText(fullText, visibleLength, limitByChar) {
-    return (
-      fullText
-        .split(limitByChar ? "" : " ")
-        .slice(0, visibleLength)
-        .join(limitByChar ? "" : " ") + "..."
-    );
+    if (typeof truncatedText !== "string" || !truncatedText) {
+      const $textElem = $textWrapper.find(".deensimc-contents");
+      truncatedText = $textElem.length
+        ? String($textElem.html() || "").trim()
+        : "";
+
+      if (truncatedText) {
+        $textWrapper.attr("data-truncated-text", truncatedText);
+      }
+    }
+
+    return truncatedText;
   }
 
   function setExpandedState($textWrapper, isExpanded) {
     const $textElem = $textWrapper.find(".deensimc-contents");
     const $btn = $textWrapper.find(".deensimc-toggle").first();
     const fullText = $textWrapper.attr("data-full-text");
-    const truncatedText = $textWrapper.attr("data-truncated-text");
+    const truncatedText = getTruncatedText($textWrapper);
 
     if (!fullText || !truncatedText || !$btn.length || !$textElem.length) {
       return;
@@ -34,55 +32,60 @@
     $textWrapper.attr("data-is-expanded", isExpanded ? "true" : "false");
     $btn.find(".fold-text").toggle(!isExpanded);
     $btn.find(".unfold-text").toggle(isExpanded);
+    $btn.attr("aria-expanded", isExpanded ? "true" : "false");
   }
 
   function initTextLengthToggle($scope) {
-    const $textWrappers = $scope.find(".contents-wrapper");
+    const $textWrappers = $scope
+      .find(".contents-wrapper")
+      .add($scope.filter(".contents-wrapper"));
 
-    if ($textWrappers.length) {
-      $textWrappers.each(function () {
-        const $textWrapper = $(this);
-        const $textElem = $textWrapper.find(".deensimc-contents");
-        const $btn = $textWrapper.find(".deensimc-toggle").first();
+    if (!$textWrappers.length) {
+      return;
+    }
 
-        if (!$textElem.length || !$btn.length) {
-          return;
-        }
+    $textWrappers.each(function () {
+      const $textWrapper = $(this);
+      const $textElem = $textWrapper.find(".deensimc-contents");
+      const $btn = $textWrapper.find(".deensimc-toggle").first();
 
-        const visibleLength = parseInt($textWrapper.data("visible-length"), 10);
-        const limitByChar = $textWrapper.data("limit-by") === "characters";
-        const fullText = escapeHtml(
-          String($textWrapper.attr("data-full-text") || $textElem.text()).trim(),
-        );
+      if (!$textElem.length || !$btn.length) {
+        return;
+      }
 
-        if (!visibleLength || !fullText) {
-          return;
-        }
+      const fullText = $textWrapper.attr("data-full-text");
+      if (!fullText) {
+        return;
+      }
 
-        $textWrapper.attr("data-full-text", fullText);
-        $textWrapper.attr(
-          "data-truncated-text",
-          buildTruncatedText(fullText, visibleLength, limitByChar),
-        );
+      // The server renders the truncated HTML by default; capture it once so
+      // re-initialization (editor updates, track-fill clones) keeps it.
+      const truncatedText = getTruncatedText($textWrapper);
+      if (!truncatedText) {
+        return;
+      }
 
-        if (typeof $textWrapper.attr("data-is-expanded") === "undefined") {
-          $textWrapper.attr("data-is-expanded", "false");
-        }
+      if (typeof $textWrapper.attr("data-is-expanded") === "undefined") {
+        $textWrapper.attr("data-is-expanded", "false");
+      }
 
-        setExpandedState(
-          $textWrapper,
-          $textWrapper.attr("data-is-expanded") === "true",
-        );
+      setExpandedState(
+        $textWrapper,
+        $textWrapper.attr("data-is-expanded") === "true",
+      );
 
-        $btn.off("click.deensimcTextToggle").on("click.deensimcTextToggle", function () {
+      $btn
+        .off("click.deensimcTextToggle")
+        .on("click.deensimcTextToggle", function (e) {
+          e.preventDefault();
+
           const $currentTextWrapper = $(this).closest(".contents-wrapper");
           const isExpanded =
             $currentTextWrapper.attr("data-is-expanded") === "true";
 
           setExpandedState($currentTextWrapper, !isExpanded);
         });
-      });
-    }
+    });
   }
 
   window.initTextLengthToggle = initTextLengthToggle;
