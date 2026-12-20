@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [3.9.98](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.97...v3.9.98) (2026-12-20)
+
+
+### Bug Fixes
+
+* **ui:** correct HTML escaping in text length toggle ([2368709](https://github.com/dstudio-asia/marquee-addons-for-elementor/commit/23687094cfa736f654bc37003fe1596295adcd58))
+
 ## [3.9.97](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.96...v3.9.97) (2026-12-12)
 
 
