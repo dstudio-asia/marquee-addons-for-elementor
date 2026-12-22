@@ -210,7 +210,7 @@ class Deensimc_Search_Widget extends Widget_Base
               type="text"
               class="deensimc-input-field"
               name="s"
-              value="<?php echo esc_attr($search_query); ?>"
+              value="<?php echo str_replace(['[', ']'], ['&#x5B;', '&#x5D;'], esc_attr($search_query)); ?>"
               placeholder="<?php echo esc_attr($placeholder); ?>"
               autocomplete="<?php echo esc_attr($autocomplete); ?>" />
 
