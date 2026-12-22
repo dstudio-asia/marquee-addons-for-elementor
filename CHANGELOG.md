@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [3.9.99](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.98...v3.9.99) (2026-12-22)
+
+
+### Bug Fixes
+
+* prevent shortcode execution in Search widget query ([4defbf3](https://github.com/dstudio-asia/marquee-addons-for-elementor/commit/4defbf3bef4e0d347c248db4389b396e1fd0eec3))
+
 ## [3.9.98](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.97...v3.9.98) (2026-12-20)
 
 
