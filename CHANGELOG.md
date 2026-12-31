@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [3.10.0](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.99...v3.10.0) (2026-12-31)
+
+
+### Bug Fixes
+
+* hook Elementor missing notice to admin_notices ([4bf68d5](https://github.com/dstudio-asia/marquee-addons-for-elementor/commit/4bf68d5aeb8e683b747e4a135cb2ecfd5fbf2bc6))
+
 ## [3.9.99](https://github.com/dstudio-asia/marquee-addons-for-elementor/compare/v3.9.98...v3.9.99) (2026-12-22)
 
 
