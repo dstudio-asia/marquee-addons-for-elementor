@@ -13,7 +13,7 @@ final class Base
     {
         add_action('elementor/init', [$this, 'load_dependencies']);
         add_filter('plugin_row_meta', [$this, 'deensimc_add_row_meta_links'], 10, 2);
-        $this->elementor_not_loaded();
+        add_action('admin_notices', [$this, 'elementor_not_loaded']);
     }
 
     public static function instance()
@@ -235,8 +235,7 @@ final class Base
 
     public function elementor_not_loaded()
     {
-
-        if (! current_user_can('activate_plugins')) {
+        if (! is_admin()) {
             return;
         }
 
@@ -260,6 +259,10 @@ final class Base
 
         // Build the appropriate URL and message based on installation status.
         if ($is_elementor_installed) {
+            if (! current_user_can('activate_plugins')) {
+                return;
+            }
+
             $action_url = wp_nonce_url(
                 self_admin_url('plugins.php?action=activate&plugin=' . $elementor_basename),
                 'activate-plugin_' . $elementor_basename
@@ -267,11 +270,15 @@ final class Base
             $button_text = __('Activate Elementor', 'marquee-addons-for-elementor');
             $message = sprintf(
                 /* translators: 1: opening strong tag, 2: closing strong tag */
-                __('%1$sMarquee Addons for Elementor%2$s requires %1$sElementor%2$s plugin to be active. Please activate Elementor to continue.', 'marquee-addons-for-elementor'),
+                esc_html__('%1$sMarquee Addons for Elementor%2$s requires %1$sElementor%2$s plugin to be active. Please activate Elementor to continue.', 'marquee-addons-for-elementor'),
                 '<strong>',
                 '</strong>'
             );
         } else {
+            if (! current_user_can('install_plugins')) {
+                return;
+            }
+
             $action_url = wp_nonce_url(
                 self_admin_url('update.php?action=install-plugin&plugin=elementor'),
                 'install-plugin_elementor'
@@ -279,19 +286,17 @@ final class Base
             $button_text = __('Install Elementor', 'marquee-addons-for-elementor');
             $message = sprintf(
                 /* translators: 1: opening strong tag, 2: closing strong tag */
-                __('%1$sMarquee Addons for Elementor%2$s requires %1$sElementor%2$s plugin to be installed and activated. Please install Elementor to continue.', 'marquee-addons-for-elementor'),
+                esc_html__('%1$sMarquee Addons for Elementor%2$s requires %1$sElementor%2$s plugin to be installed and activated. Please install Elementor to continue.', 'marquee-addons-for-elementor'),
                 '<strong>',
                 '</strong>'
             );
         }
 
-        $button = sprintf(
-            '<p><a href="%s" class="button-primary">%s</a></p>',
+        printf(
+            '<div class="notice notice-error"><p>%s</p><p><a href="%s" class="button-primary">%s</a></p></div>',
+            wp_kses($message, ['strong' => []]),
             esc_url($action_url),
             esc_html($button_text)
         );
-
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Message contains HTML but is escaped via sprintf with placeholders.
-        printf('<div class="notice notice-error"><p>%s</p>%s</div>', $message, $button);
     }
 }
